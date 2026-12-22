@@ -11,7 +11,9 @@ const multer = require('multer');
 const modulController = require('../controllers/modulController');
 const { authMiddleware, optionalAuth } = require('../middleware/authMiddleware');
 
-const TEMP_UPLOAD_DIR = path.join(__dirname, '..', 'storage', 'temp');
+const TEMP_UPLOAD_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'artha-temp')
+  : path.join(__dirname, '..', 'storage', 'temp');
 if (!fs.existsSync(TEMP_UPLOAD_DIR)) {
   fs.mkdirSync(TEMP_UPLOAD_DIR, { recursive: true });
 }

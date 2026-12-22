@@ -26,9 +26,12 @@ app.use(express.urlencoded({ extended: true }));
 
 // Sajikan berkas statis frontend jika diakses melalui port web yang sama
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
-// Sajikan berkas modul PDF fisik terunggah
+// Sajikan berkas modul PDF & gambar soal (termasuk /tmp pada serverless Vercel)
+if (process.env.VERCEL) {
+  app.use('/storage/moduls', express.static(path.join('/tmp', 'artha-moduls')));
+  app.use('/storage/soal', express.static(path.join('/tmp', 'artha-soal')));
+}
 app.use('/storage/moduls', express.static(path.join(__dirname, 'storage', 'moduls')));
-// Sajikan gambar soal (screenshot rumus) Iterasi 2
 app.use('/storage/soal', express.static(path.join(__dirname, 'storage', 'soal')));
 
 // Rute API

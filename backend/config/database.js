@@ -9,15 +9,23 @@ const path = require('path');
 const crypto = require('crypto');
 const J = require('./jadwal');
 
-const DB_PATH = path.join(__dirname, '..', 'database', 'db.json');
+const SEED_DB_PATH = path.join(__dirname, '..', 'database', 'db.json');
+const DB_PATH = process.env.VERCEL ? path.join('/tmp', 'artha-db.json') : SEED_DB_PATH;
 
 class Database {
   constructor() {
     this.dbPath = DB_PATH;
   }
 
+  ensureDbFile() {
+    if (process.env.VERCEL && !fs.existsSync(this.dbPath)) {
+      fs.copyFileSync(SEED_DB_PATH, this.dbPath);
+    }
+  }
+
   read() {
     try {
+      this.ensureDbFile();
       if (!fs.existsSync(this.dbPath)) {
         throw new Error(`Database file not found at ${this.dbPath}`);
       }
@@ -31,6 +39,7 @@ class Database {
 
   write(data) {
     try {
+      this.ensureDbFile();
       fs.writeFileSync(this.dbPath, JSON.stringify(data, null, 2), 'utf8');
       return true;
     } catch (err) {
@@ -102,6 +111,7 @@ class Database {
   getSecret() {
     if (this._secret) return this._secret;
     if (process.env.ARTHA_SECRET) return (this._secret = process.env.ARTHA_SECRET);
+    if (process.env.VERCEL) return (this._secret = 'artha-lms-balikpapan-vercel-secret-v4');
     const secretPath = path.join(path.dirname(this.dbPath), '.secret');
     if (!fs.existsSync(secretPath)) {
       fs.writeFileSync(secretPath, crypto.randomBytes(48).toString('hex'), 'utf8');

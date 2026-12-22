@@ -16,7 +16,10 @@ const A = require('../config/akses');
 const J = require('../config/jadwal');
 const { stampPdf, generateFullModulPdf } = require('../services/pdfService');
 
-const STORAGE_DIR = path.join(__dirname, '..', 'storage', 'moduls');
+const SEED_STORAGE_DIR = path.join(__dirname, '..', 'storage', 'moduls');
+const STORAGE_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'artha-moduls')
+  : SEED_STORAGE_DIR;
 if (!fs.existsSync(STORAGE_DIR)) {
   fs.mkdirSync(STORAGE_DIR, { recursive: true });
 }
@@ -63,15 +66,15 @@ function contentDisposition(type, fileName) {
 async function ensureModulFile(modul) {
   const fileName = modul.nama_hash || `${modul.id}.pdf`;
   const diskPath = path.join(STORAGE_DIR, fileName);
-  if (!fs.existsSync(diskPath)) {
-    if (!modul.tipe || modul.tipe === 'PDF') {
-      const result = await generateFullModulPdf(modul);
-      fs.writeFileSync(diskPath, result.buffer);
-    } else {
-      throw new Error('Berkas fisik tidak ditemukan di server.');
-    }
+  if (fs.existsSync(diskPath)) return diskPath;
+  const seedPath = path.join(SEED_STORAGE_DIR, fileName);
+  if (fs.existsSync(seedPath)) return seedPath;
+  if (!modul.tipe || modul.tipe === 'PDF') {
+    const result = await generateFullModulPdf(modul);
+    fs.writeFileSync(diskPath, result.buffer);
+    return diskPath;
   }
-  return diskPath;
+  throw new Error('Berkas fisik tidak ditemukan di server.');
 }
 
 const modulController = {

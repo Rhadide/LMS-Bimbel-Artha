@@ -6,3 +6,4 @@ backend/database/*.bak-*
 .DS_Store
 *.log
 trainaicapstone.md
+

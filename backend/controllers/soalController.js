@@ -13,7 +13,9 @@ const db = require('../config/database');
 const A = require('../config/akses');
 const J = require('../config/jadwal');
 
-const SOAL_DIR = path.join(__dirname, '..', 'storage', 'soal');
+const SOAL_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'artha-soal')
+  : path.join(__dirname, '..', 'storage', 'soal');
 fs.mkdirSync(SOAL_DIR, { recursive: true });
 
 const OPSI = ['A', 'B', 'C', 'D', 'E'];
