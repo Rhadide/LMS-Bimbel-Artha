@@ -14,7 +14,6 @@
     "pdf-lib": "^1.17.1"
   },
   "scripts": {
-    "build": "cd backend && npm install",
     "start": "cd backend && npm start"
   }
 }
