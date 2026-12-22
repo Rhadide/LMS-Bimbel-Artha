@@ -1,0 +1,1630 @@
+/* ==============================================================================
+   LMS BIMBEL ARTHA BALIKPAPAN - ITERASI 2 STYLESHEET
+   Desain Modern: Sidebar Navigasi, Bank Soal, Paket Kuis, Ruang Ujian,
+   Timer Real-Time, Pembahasan, Riwayat Pengerjaan & Analitik Performa
+   ============================================================================== */
+
+/* --- Layout App Shell Terpadu --- */
+#dashboard-view[style*="display: none"],
+#tentor-view[style*="display: none"] {
+  display: none !important;
+}
+
+#dashboard-view:not([style*="display: none"]),
+#tentor-view:not([style*="display: none"]) {
+  display: flex !important;
+  flex-direction: row;
+  min-height: 100vh;
+  background-color: var(--color-canvas, #f8fafc);
+}
+
+/* --- Left Sidebar Modern --- */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.15);
+  user-select: none;
+}
+
+.side-brand {
+  padding: 24px 20px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.side-brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.side-brand-sub {
+  margin-top: 3px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+}
+
+.side-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #64748b;
+  padding: 22px 20px 8px 20px;
+}
+
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  width: 100%;
+}
+
+.side-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(3px);
+}
+
+.side-link.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(37, 99, 235, 0.1));
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  font-weight: 700;
+}
+
+.side-link.active .side-ico {
+  color: #38bdf8;
+}
+
+.side-ico {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.side-link:hover .side-ico {
+  transform: scale(1.1);
+}
+
+.side-footer {
+  padding: 16px 14px 20px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.side-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: all 0.15s ease;
+}
+
+.side-user:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.side-user-info {
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.side-user-info .profile-name {
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-user-info .profile-sub {
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.side-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.side-logout:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+/* --- Content Shell --- */
+.shell-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+.page {
+  animation: pageFadeIn 0.22s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Subtabs & Semester Switcher --- */
+.subtabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.subtabs-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sem-toggle-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 3px 6px 3px 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.sem-toggle-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.sem-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sem-toggle-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sem-toggle-btn:hover {
+  color: #0f172a;
+}
+
+.sem-toggle-btn.active {
+  background: #ffffff;
+  color: #2563eb;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Tentor Semester Row di bawah Toggle Kelas --- */
+.tentor-semester-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Card & Badges Umum Iterasi 2 --- */
+.i2-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.i2-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.i2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.i2-badge-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.i2-badge-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.i2-badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.i2-badge-red { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.i2-badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.i2-badge-purple { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+
+/* --- Soal & Quiz Grid --- */
+.i2-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.i2-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+/* --- Soal Card Preview (Bank Soal) --- */
+.soal-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.soal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.soal-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.soal-card-body {
+  font-size: 14.5px;
+  color: #1e293b;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.soal-image-preview {
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.soal-opsi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.soal-opsi-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 13.5px;
+}
+
+.soal-opsi-item.is-kunci {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.soal-opsi-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  font-weight: 800;
+  font-size: 11px;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.soal-opsi-item.is-kunci .soal-opsi-key {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.soal-pembahasan-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #1e40af;
+  line-height: 1.5;
+}
+
+.soal-pembahasan-head {
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- Kuis Card (Tentor & Siswa) --- */
+.kuis-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.kuis-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+  transform: translateY(-2px);
+}
+
+.kuis-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kuis-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kuis-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.kuis-card-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.kuis-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.kuis-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Attempt Badges List (Siswa) */
+.attempt-badges-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.attempt-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.attempt-chip-green { background: #dcfce7; color: #166534; }
+.attempt-chip-blue { background: #dbeafe; color: #1e40af; }
+.attempt-chip-amber { background: #fef3c7; color: #92400e; }
+
+/* --- Ruang Ujian (Exam Room) Modern --- */
+.exam-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  z-index: 50;
+  border-radius: 16px 16px 0 0;
+}
+
+.exam-title-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.exam-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.exam-timer-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  transition: all 0.2s ease;
+}
+
+.exam-timer-card.warning {
+  background: #d97706;
+  color: #ffffff;
+  animation: pulseTimer 1.2s infinite ease-in-out;
+}
+
+.exam-timer-card.danger {
+  background: #dc2626;
+  color: #ffffff;
+  animation: pulseTimer 0.8s infinite ease-in-out;
+}
+
+@keyframes pulseTimer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.exam-save-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #059669;
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.exam-question-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.exam-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.exam-q-num {
+  font-size: 14px;
+  font-weight: 800;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.exam-q-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.exam-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.exam-option-card:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.exam-option-card.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #2563eb;
+}
+
+.exam-option-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-weight: 800;
+  font-size: 13px;
+  color: #475569;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.exam-option-card.selected .exam-option-badge {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.exam-option-text {
+  font-size: 15px;
+  color: #1e293b;
+  line-height: 1.5;
+  padding-top: 3px;
+  flex: 1;
+}
+
+/* Exam Navigation Buttons */
+.exam-nav-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 10px;
+}
+
+/* Exam Palette (Daftar Nomor Soal) */
+.exam-palette-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  padding: 22px;
+  position: sticky;
+  top: 90px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.exam-palette-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.exam-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.exam-palette-btn {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: grid;
+  place-items: center;
+}
+
+.exam-palette-btn:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.exam-palette-btn.active {
+  border-color: #2563eb !important;
+  color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.exam-palette-btn.answered {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+.exam-palette-btn.answered.active {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.4);
+}
+
+/* --- Review & Hasil Ujian Hero --- */
+.review-hero-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 20px;
+  padding: 32px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+}
+
+.review-score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #3b82f6 0%, #1d4ed8 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+  flex-shrink: 0;
+}
+
+.review-score-val {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.review-score-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.review-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.review-stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-stat-pill .num {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.review-stat-pill .lbl {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+/* --- Performance Chart & Analytics --- */
+.chart-container {
+  width: 100%;
+  height: 240px;
+  margin-top: 14px;
+  position: relative;
+}
+
+.mastery-progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.mastery-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Dropzone Screenshot Rumus Soal --- */
+.dropzone-rumus {
+  border: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropzone-rumus:hover,
+.dropzone-rumus.dragover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.dropzone-preview-box {
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.dropzone-preview-img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-remove-preview {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ef4444;
+  color: #fff;
+  border-radius: 9999px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Responsif Mobile & Tablet */
+@media (max-width: 900px) {
+  #dashboard-view,
+  #tentor-view {
+    flex-direction: column !important;
+  }
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .side-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px 12px;
+  }
+  .exam-layout {
+    grid-template-columns: 1fr;
+  }
+  .exam-palette-card {
+    position: static;
+  }
+}
+
+/* ==============================================================================
+   QUIZIZZ DIAGNOSTIC & GOOGLE FORMS BUILDER STYLES (REDESIGN ITERASI 2)
+   ============================================================================== */
+
+/* Filter Bar Modern (Sesuai Gambar 3) */
+.quiz-filter-bar {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  margin-bottom: 24px;
+}
+
+.quiz-filter-select {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.15s ease;
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.quiz-filter-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.quiz-filter-search {
+  flex: 1;
+  min-width: 200px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.quiz-filter-search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Top Metric Summary Cards (Sesuai Gambar 2) */
+.metric-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.metric-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-stat-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.metric-stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  line-height: 1.1;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.metric-stat-value.primary { color: #2563eb; }
+.metric-stat-value.success { color: #16a34a; }
+.metric-stat-value.amber { color: #d97706; }
+
+.metric-stat-unit {
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.metric-stat-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Quiz Card Updates (Sesuai Gambar 1) */
+.kuis-card-clickable {
+  cursor: pointer;
+}
+
+.kuis-card-creator {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kuis-score-box {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+}
+
+/* Quiz Detail Split Layout (Quizizz Mode) */
+.quizizz-split-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .quizizz-split-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Question Diagnostic Box */
+.soal-diagnostic-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.soal-diag-bar-wrapper {
+  background: #f1f5f9;
+  border-radius: 9999px;
+  height: 8px;
+  overflow: hidden;
+  display: flex;
+  margin: 10px 0;
+}
+
+.soal-diag-segment-correct {
+  background: #22c55e;
+  height: 100%;
+}
+
+.soal-diag-segment-wrong {
+  background: #ef4444;
+  height: 100%;
+}
+
+.soal-diag-segment-unanswered {
+  background: #cbd5e1;
+  height: 100%;
+}
+
+.soal-diag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.soal-diag-pill.green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.soal-diag-pill.red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.soal-diag-pill.slate {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Right Side Panel: Rekapitulasi Siswa */
+.rekap-side-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  position: sticky;
+  top: 20px;
+}
+
+.rekap-student-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  transition: all 0.15s ease;
+  background: #f8fafc;
+}
+
+.rekap-student-item:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.rekap-student-expand-content {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 12px;
+  color: #475569;
+}
+
+/* ==============================================================================
+   GOOGLE FORMS-STYLE FULL PAGE BUILDER
+   ============================================================================== */
+.gform-builder-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.gform-top-bar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 40;
+  margin-bottom: 24px;
+  border-radius: 14px;
+}
+
+.gform-meta-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  border-top: 6px solid #2563eb;
+}
+
+.gform-question-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.gform-question-card:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.12);
+}
+
+.gform-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 16px;
+}
+
+.gform-option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  transition: all 0.15s ease;
+}
+
+.gform-option-item.is-selected-key {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+.gform-option-radio {
+  margin-top: 10px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  accent-color: #16a34a;
+}
+
+.gform-option-input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  background: #ffffff;
+}
+
+.gform-sticky-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #e2e8f0;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+}
+
+
+
+/* ==============================================================================
+   SPLIT WORKFLOW: FORM PENGATURAN PAKET KUIS (STEP 1) & ENHANCED QUESTION BUILDER
+   ============================================================================== */
+.qform-container {
+  max-width: 980px;
+  margin: 0 auto 60px auto;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 25px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.qform-top-bar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 40;
+}
+
+.qform-body {
+  padding: 32px 36px;
+}
+
+.qform-section {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.qform-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.qform-section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qform-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: 768px) {
+  .qform-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qform-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.qform-input {
+  width: 100%;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.qform-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.qform-tree-box {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #f8fafc;
+}
+
+.qform-empty-bab-prompt {
+  text-align: center;
+  padding: 36px 20px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+}
+
+.builder-header-banner {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  border-left: 5px solid #2563eb;
+}
+
+.builder-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+
+/* ==============================================================================
+   ANIMASI & POLESAN MODERN HALAMAN PERFORMA (ITERASI 3)
+   ============================================================================== */
+@keyframes perfFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes perfBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes perfLineDraw {
+  from {
+    stroke-dashoffset: 2200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes perfSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.perf-anim-enter {
+  animation: perfFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.perf-anim-delay-1 { animation-delay: 0.06s; }
+.perf-anim-delay-2 { animation-delay: 0.12s; }
+.perf-anim-delay-3 { animation-delay: 0.18s; }
+
+.perf-chart-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+}
+
+.perf-chart-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.13) !important;
+  border-color: #CBD5E1 !important;
+}
+
+.perf-chart-card:active {
+  transform: translateY(-1px) scale(0.995) !important;
+}
+
+.perf-chart-line {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  animation: perfLineDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.perf-svg-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.perf-chart-card:hover .perf-svg-node {
+  transform: scale(1.12);
+}
+
+.perf-btn-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  backdrop-filter: blur(6px);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.perf-btn-back:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateX(-2px);
+}
+
+.perf-eval-panel {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+.perf-eval-panel:hover {
+  box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.11), 0 6px 14px -4px rgba(15, 23, 42, 0.05);
+}
+
+.perf-item-card {
+  border-radius: 13px;
+  padding: 13px 15px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.perf-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.09);
+}
+
+.perf-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: perfBarGrow 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.15s;
+}
+
+.perf-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3.5px solid #E2E8F0;
+  border-top-color: #3B82F6;
+  border-radius: 50%;
+  animation: perfSpin 0.7s linear infinite;
+  margin: 0 auto 12px;
+}
+
+.perf-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--perf-cols, 3), minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.perf-sum-card {
+  border-radius: 13px;
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.perf-sum-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.14);
+}
+
+.perf-charts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .perf-summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+.perf-bab-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 13px;
+  padding: 11px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.perf-bab-card.is-open {
+  border-color: #93C5FD;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.14);
+}
+
+.perf-bab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.perf-bab-btn:hover {
+  border-color: #94A3B8;
+  background: #F1F5F9;
+}
+
+.perf-bab-btn.is-open {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+@media (max-width: 768px) {
+  .perf-summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "lms-bimbel-artha",
+  "version": "4.0.0",
+  "description": "Learning Management System (LMS) Bimbel Artha Balikpapan — Multi-Cabang, Kuis Daring, Analitik Performa & Master Admin",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "cd backend && npm install",
+    "start": "cd backend && npm start"
+  }
+}

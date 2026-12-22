@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS Bimbel Artha Balikpapan · Ruang Modul</title>
+  <meta name="description" content="Platform Pembelajaran Digital Bimbel Artha Balikpapan. Akses modul materi terstruktur untuk SMP, SMA, dan Persiapan SNBT." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/iterasi2.css" />
+  <link rel="stylesheet" href="css/saas-redesign.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. TAMPILAN LOGIN (VIEW LOGIN)
+       ======================================================================== -->
+  <div id="login-view" class="login-wrapper">
+    <!-- SVG Grid Background & Glowing Elements -->
+    <svg class="login-grid-bg" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M56 0H0V56" fill="none" stroke="#fff" stroke-width="1"></path>
+        </pattern>
+        <radialGradient id="fade">
+          <stop offset="0" stop-color="#fff"></stop>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+        </radialGradient>
+        <mask id="m">
+          <rect width="100%" height="100%" fill="url(#fade)"></rect>
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" mask="url(#m)"></rect>
+    </svg>
+
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    <div class="glow-orb glow-orb-4"></div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+      <div class="login-header-logo">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#1E293B"></rect>
+            <path d="M10 24 L17 9 L24 24" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M13.2 19 H20.8" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"></path>
+          </svg>
+          <div style="line-height: 1;">
+            <div style="font-size: 15px; font-weight: 800; letter-spacing: -0.025em; color: #1E293B;">Bimbel Artha</div>
+            <div style="margin-top: 4px; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #64748B;">Ruang Modul</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <!-- Field Username -->
+        <div class="form-group" style="margin-top: 32px;">
+          <label for="login-username" class="form-label">Username / NIS</label>
+          <div class="input-icon-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="text" id="login-username" class="input-field" placeholder="contoh: Dzakwan" autocomplete="username" required value="Dzakwan" />
+          </div>
+        </div>
+
+        <!-- Field Kata Sandi -->
+        <div class="form-group">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <label for="login-password" class="form-label">Kata Sandi</label>
+            <!-- KETENTUAN NO. 6: Lupa kata sandi hanya tampilan, tanpa bisa diakses -->
+            <button type="button" id="btn-forgot-password" class="forgot-btn" title="Fitur lupa kata sandi belum diaktifkan">
+              Lupa kata sandi?
+            </button>
+          </div>
+          <div class="input-icon-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="login-password" class="input-field pr-eye" placeholder="••••••••" autocomplete="current-password" required value="password123" />
+            <button type="button" id="btn-toggle-eye" class="password-toggle-btn" aria-label="Tampilkan kata sandi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                <line x1="2" x2="22" y1="2" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error-msg" class="error-text"></p>
+
+        <!-- Tombol Masuk -->
+        <button type="submit" class="btn-primary-login">
+          Masuk
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <p class="login-notice">
+          Akun dikelola terpusat oleh Master Admin Bimbel Artha.
+        </p>
+
+        <!-- Akun Pengujian Cepat -->
+        <div class="quick-accounts">
+          <div class="quick-accounts-title">Akses Cepat</div>
+
+          <div class="quick-group-label">Admin</div>
+          <div class="quick-pills">
+            <button type="button" class="quick-pill" data-user="admin" data-pwd="AdminArtha2026">Master Admin</button>
+          </div>
+          
+          <div class="quick-group-label" style="margin-top: 8px;">Tentor</div>
+          <div class="quick-pills">
+            <button type="button" class="quick-pill" data-user="tentor.sma">Pak Budi (SMA)</button>
+            <button type="button" class="quick-pill" data-user="tentor.sma2">Bu Susi (Kimia)</button>
+            <button type="button" class="quick-pill" data-user="tentor.smp">Bu Rina (SMP)</button>
+            <button type="button" class="quick-pill" data-user="tentor.snbt">Kak Dimas (SNBT)</button>
+          </div>
+
+          <div class="quick-group-label" style="margin-top: 8px;">Siswa</div>
+          <div class="quick-pills">
+            <button type="button" class="quick-pill" data-user="Awan">Awan (SMA 11)</button>
+            <button type="button" class="quick-pill" data-user="ilham">Ilham (SMA 10)</button>
+            <button type="button" class="quick-pill" data-user="Wawan">Wawan (SMP 8)</button>
+            <button type="button" class="quick-pill" data-user="Dzakwan">Dzakwan (SNBT)</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. TAMPILAN DASHBOARD (VIEW DASHBOARD)
+       ======================================================================== -->
+  <div id="dashboard-view" style="display: none; min-height: 100vh;">
+    <aside class="sidebar" data-role="siswa">
+      <div class="side-brand">
+        <svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#3B82F6"></rect>
+          <path d="M10 24 L17 9 L24 24" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M13.2 19 H20.8" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <div class="side-brand-name">Bimbel Artha</div>
+          <div class="side-brand-sub">Ruang Belajar</div>
+        </div>
+      </div>
+      <div class="side-section-label">Menu</div>
+      <nav class="side-menu">
+        <button type="button" class="side-link active" data-page="materi" data-role="siswa" id="siswa-side-materi" onclick="Nav.goTo('siswa', 'materi')"><svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Materi</span></button>
+        <button type="button" class="side-link" data-page="soal" data-role="siswa" id="siswa-side-soal" onclick="Nav.goTo('siswa', 'soal')"><svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Kuis &amp; Latihan</span></button>
+        <button type="button" class="side-link" data-page="performa" data-role="siswa" id="siswa-side-performa" onclick="Nav.goTo('siswa', 'performa')"><svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Performance</span></button>
+      </nav>
+      <div class="side-footer">
+        <button type="button" class="side-user" onclick="Settings.open()" title="Pengaturan Akun">
+          <div id="header-avatar" class="profile-avatar">AP</div>
+          <div class="side-user-info">
+            <div id="header-user-name" class="profile-name">Awan Pratama</div>
+            <div id="header-jenjang-label" class="profile-sub">SMA · Kelas 11</div>
+          </div>
+        </button>
+        <button type="button" id="header-profile-btn" style="display:none"></button>
+        <button type="button" id="header-logout-btn" class="side-logout" onclick="App.handleLogout()" title="Keluar dari akun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Keluar
+        </button>
+      </div>
+    </aside>
+    <div class="shell-body">
+    <main class="main-content">
+    <div id="siswa-page-materi" class="page">
+      <nav class="subtabs">
+        <button type="button" id="nav-katalog-modul" class="nav-link active">Katalog Modul</button>
+        <button type="button" id="nav-unduhan-saya" class="nav-link">Unduhan Saya <span id="unduhan-nav-badge" class="nav-badge">0</span></button>
+        <div id="materi-semester-toggle" class="sem-toggle-slot"></div>
+      </nav>
+      
+      <!-- ====================================================================
+           SECTION: KATALOG MODUL
+           ==================================================================== -->
+      <div id="katalog-section">
+        <!-- Hero Card -->
+        <section class="hero-card" style="padding: 18px 24px;">
+          <!-- Background Grid Pattern -->
+          <svg class="hero-grid-bg" aria-hidden="true">
+            <defs>
+              <pattern id="dg" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="#fff"></path>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dg)"></rect>
+          </svg>
+
+          <div class="hero-glow-1"></div>
+          <div class="hero-circle-1"></div>
+          <div class="hero-circle-2"></div>
+
+          <div class="hero-content" style="align-items: center;">
+            <div>
+              <p id="hero-semester-tag" class="hero-tag" style="margin-bottom: 4px; font-size: 11px;">Tahun Ajaran 2026/2027</p>
+              <h1 id="hero-greeting" class="hero-title" style="font-size: 21px; margin-bottom: 4px;">Selamat pagi, Awan.</h1>
+              <p class="hero-desc" style="font-size: 13px; margin-bottom: 10px;">
+                Sedikit demi sedikit, lama-lama paham. Modul terbaru untuk jenjangmu sudah siap dibaca hari ini.
+              </p>
+              <div class="hero-badge" style="padding: 5px 12px; font-size: 12px;">
+                <span class="hero-badge-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path>
+                    <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path>
+                    <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>
+                  </svg>
+                </span>
+                <span style="color: #cbd5e1;">Jenjang aktif</span>
+                <span id="hero-active-jenjang" style="font-weight: 600;">SMA · Kelas 11</span>
+              </div>
+            </div>
+
+            <!-- Stats Counters (disembunyikan agar banner ringkas) -->
+            <div class="hero-stats" style="display: none;">
+              <div class="stat-box">
+                <div id="stat-modul-count" class="stat-number">9</div>
+                <div id="stat-modul-label" class="stat-label">Modul SMA</div>
+              </div>
+              <div class="stat-box">
+                <div id="stat-mapel-count" class="stat-number">3</div>
+                <div class="stat-label">Mata pelajaran</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             FILTER BAR (KETENTUAN NO. 3: TOGGLE KELAS DIHILANGKAN,
+             TATA LETAK DROPDOWN MAPEL, BAB, & PENCARIAN DISESUAIKAN)
+             ================================================================== -->
+        <section class="filter-card">
+          <div class="filter-row">
+            <div class="filter-group-left">
+              <!-- Dropdown Mata Pelajaran -->
+              <div class="custom-select-wrapper">
+                <select id="filter-mapel-select" class="custom-select">
+                  <option value="Semua">Semua Mata Pelajaran</option>
+                </select>
+                <svg class="select-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+
+              <!-- Dropdown Bab (Terintegrasi langsung di Pohon Materi) -->
+              <div class="custom-select-wrapper" style="display: none;">
+                <select id="filter-bab-select" class="custom-select">
+                  <option value="Semua Bab">Semua Bab</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kotak Pencarian Global -->
+            <div class="search-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="search-modul-input" class="search-input" placeholder="Cari bab atau topik…" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Catalog Status Row -->
+        <div class="catalog-info-row" style="display: none;">
+          <span id="catalog-count-label">
+            <span class="catalog-count-strong">9 modul</span> ditemukan · SMA
+          </span>
+          <span class="sort-label">Diurutkan: Bab terbaru</span>
+        </div>
+
+        <!-- Modul Cards Grid -->
+        <div id="modul-cards-container" class="modul-grid">
+          <!-- Modul Cards diisi secara dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Empty State Filter -->
+        <div id="empty-state-container" class="empty-state" style="display: none;">
+          <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <div class="empty-state-title">Modul tidak ditemukan</div>
+          <div class="empty-state-desc">Coba gunakan kata kunci lain atau pilih filter mata pelajaran yang berbeda.</div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SECTION: UNDUHAN SAYA (KETENTUAN NO. 7)
+           ==================================================================== -->
+      <div id="unduhan-section" style="display: none;">
+        <div style="margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: #0F172A;">Unduhan Saya</h2>
+          <p style="font-size: 14px; color: #64748B; margin-top: 4px;">Daftar berkas modul digital yang telah disimpan ke perangkat lokal Anda.</p>
+        </div>
+
+        <!-- Grid Modul Terunduh -->
+        <div id="unduhan-list-container" class="modul-grid" style="display: none;"></div>
+
+        <!-- Empty State Unduhan -->
+        <div id="unduhan-empty-state" class="empty-state" style="padding: 90px 24px; border: 1px dashed #cbd5e1; background: #ffffff; border-radius: 20px;">
+          <div style="width: 64px; height: 64px; margin: 0 auto; border-radius: 9999px; background: #f1f5f9; display: grid; place-items: center; color: #3b82f6;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+          <div style="margin-top: 16px; font-size: 18px; font-weight: 700; color: #1E293B;">Belum Ada Modul Terunduh</div>
+          <div style="margin-top: 8px; max-width: 440px; margin-left: auto; margin-right: auto; font-size: 14px; color: #64748B; line-height: 1.6;">
+            Modul materi yang kamu unduh dari katalog belajar akan otomatis tersimpan di sini agar mudah dibaca kembali saat offline.
+          </div>
+          <button type="button" id="btn-back-katalog" class="btn-primary-action" style="margin-top: 24px;">
+            ← Jelajahi Katalog Modul
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div id="siswa-page-soal" class="page" style="display: none;"></div>
+    <div id="siswa-page-performa" class="page" style="display: none;"></div>
+    <div id="siswa-page-profil" class="page" style="display: none;"></div>
+    </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. TAMPILAN PANEL TENTOR (VIEW TENTOR - ITERASI 1)
+       ======================================================================== -->
+  <div id="tentor-view" style="display: none; min-height: 100vh;">
+    <aside class="sidebar" data-role="tentor">
+      <div class="side-brand">
+        <svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#3B82F6"></rect>
+          <path d="M10 24 L17 9 L24 24" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M13.2 19 H20.8" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <div class="side-brand-name">Bimbel Artha</div>
+          <div class="side-brand-sub">Panel Tentor</div>
+        </div>
+      </div>
+      <div class="side-section-label">Menu</div>
+      <nav class="side-menu">
+        <button type="button" class="side-link active" data-page="materi" data-role="tentor" id="tentor-side-materi" onclick="Nav.goTo('tentor', 'materi')"><svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Materi</span></button>
+        <button type="button" class="side-link" data-page="soal" data-role="tentor" id="tentor-side-soal" onclick="Nav.goTo('tentor', 'soal')"><svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Kuis</span></button>
+        <button type="button" class="side-link" data-page="performa" data-role="tentor" id="tentor-side-performa" onclick="Nav.goTo('tentor', 'performa')"><svg class="side-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Performance</span></button>
+      </nav>
+      <div class="side-footer">
+        <button type="button" class="side-user" onclick="Settings.open()" title="Pengaturan Akun">
+          <div id="tentor-header-avatar" class="profile-avatar">AP</div>
+          <div class="side-user-info">
+            <div id="tentor-header-name" class="profile-name">Pak Budi</div>
+            <div id="tentor-header-jenjang-label" class="profile-sub">SMA</div>
+          </div>
+        </button>
+        <span id="tentor-header-role" style="display:none"></span><button type="button" id="tentor-header-profile-btn" style="display:none"></button>
+        <button type="button" id="tentor-header-logout-btn" class="side-logout" onclick="App.handleLogout()" title="Keluar dari akun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Keluar
+        </button>
+      </div>
+    </aside>
+    <div class="shell-body">
+    <main class="main-content">
+    <div id="tentor-page-materi" class="page">
+      <nav class="subtabs">
+        <button type="button" id="nav-tentor-kurikulum" class="nav-link active">Kurikulum &amp; Modul</button>
+        <button type="button" id="nav-tentor-katalog" class="nav-link">Pratinjau Siswa</button>
+      </nav>
+      <div id="tentor-kurikulum-section">
+        <!-- Hero Card Tentor (Tampilan Asli Bimbel Artha) -->
+        <section class="hero-card" style="padding: 18px 24px;">
+          <svg class="hero-grid-bg" aria-hidden="true">
+            <defs>
+              <pattern id="dg-tentor" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="#fff"></path>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dg-tentor)"></rect>
+          </svg>
+          <div class="hero-glow-1"></div>
+          <div class="hero-circle-1"></div>
+          <div class="hero-circle-2"></div>
+          <div class="hero-content" style="align-items: center;">
+            <div>
+              <h1 id="tentor-hero-greeting" class="hero-title" style="font-size: 21px; margin-bottom: 6px;">Selamat bertugas, Tentor.</h1>
+              <div class="hero-badge" style="padding: 5px 12px; font-size: 12px;">
+                <span class="hero-badge-icon" style="background: #10B981;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path>
+                  </svg>
+                </span>
+                <span id="tentor-hero-active-class" style="font-weight: 600;">SMA</span>
+              </div>
+            </div>
+            <div class="hero-stats" style="display: none;">
+              <div class="stat-box"><div id="tentor-stat-mapel" class="stat-number">0</div></div>
+              <div class="stat-box"><div id="tentor-stat-bab" class="stat-number">0</div></div>
+              <div class="stat-box"><div id="tentor-stat-modul" class="stat-number">0</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top: 22px;">
+          <div id="tentor-kurikulum-container"></div>
+        </section>
+      </div>
+
+      <!-- Pratinjau Tampilan Siswa (Tab 2) -->
+      <div id="tentor-katalog-preview" style="display: none; margin-top: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+          <span style="font-size: 13.5px; color: var(--slate-500);">
+            Pratinjau <strong id="tentor-preview-top-kelas" style="color: var(--color-navy);">SMA · Kelas 11</strong>
+          </span>
+          <button type="button" class="btn-secondary-action" onclick="document.getElementById('nav-tentor-kurikulum').click()">
+            ← Kembali
+          </button>
+        </div>
+
+        <section class="filter-card">
+          <div class="filter-row">
+            <div class="filter-group-left">
+              <div class="custom-select-wrapper">
+                <select id="tentor-preview-filter-mapel" class="custom-select" aria-label="Filter Mata Pelajaran">
+                  <option value="Semua">Semua Mata Pelajaran</option>
+                </select>
+                <svg class="select-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <div class="custom-select-wrapper" style="display: none;">
+                <select id="tentor-preview-filter-bab" class="custom-select"><option value="Semua Bab">Semua Bab</option></select>
+              </div>
+            </div>
+            <div class="search-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="tentor-preview-search-input" class="search-input" placeholder="Cari bab atau topik…" />
+            </div>
+          </div>
+        </section>
+
+        <div id="tentor-preview-cards-container" class="modul-grid"></div>
+        <div id="tentor-preview-empty-state" class="empty-state" style="display: none;">
+          <div class="empty-state-title">Modul tidak ditemukan</div>
+        </div>
+      </div>
+    </div>
+    <div id="tentor-page-soal" class="page" style="display: none;"></div>
+    <div id="tentor-page-performa" class="page" style="display: none;"></div>
+    <div id="tentor-page-profil" class="page" style="display: none;"></div>
+    </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3B. TAMPILAN PANEL MASTER ADMIN
+       ======================================================================== -->
+  <div id="admin-view" style="display: none; min-height: 100vh;">
+    <aside class="sidebar" data-role="admin">
+      <div class="side-brand">
+        <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#3B82F6"></rect>
+          <path d="M10 24 L17 9 L24 24" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M13.2 19 H20.8" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <div class="side-brand-name">Bimbel Artha</div>
+          <div class="side-brand-sub">Master Admin</div>
+        </div>
+      </div>
+      <div class="side-section-label">Menu</div>
+      <nav class="side-menu">
+        <button type="button" class="side-link active" data-page="overview" data-role="admin" id="admin-side-overview">
+          <svg class="side-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          <span>Ringkasan</span>
+        </button>
+
+        <div class="side-dropdown is-open" id="admin-data-dropdown">
+          <button type="button" class="side-dropdown-trigger" onclick="Nav.toggleAdminDropdown()">
+            <span class="side-dropdown-label">
+              <svg class="side-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              <span>Pengaturan Data</span>
+            </span>
+            <svg class="side-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="side-dropdown-panel">
+            <div class="side-dropdown-inner">
+              <button type="button" class="side-sublink" data-page="data-cabang" data-role="admin">Cabang</button>
+              <button type="button" class="side-sublink" data-page="data-kurikulum" data-role="admin">Jenjang, Kelas &amp; Mapel</button>
+              <button type="button" class="side-sublink" data-page="data-sesi" data-role="admin">Sesi</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="side-link" data-page="tentor" data-role="admin" id="admin-side-tentor">
+          <svg class="side-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Pengaturan Tentor</span>
+        </button>
+
+        <button type="button" class="side-link" data-page="siswa" data-role="admin" id="admin-side-siswa">
+          <svg class="side-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          <span>Pengaturan Siswa</span>
+        </button>
+      </nav>
+      <div class="side-footer">
+        <button type="button" class="side-user" onclick="Settings.open()" title="Pengaturan Akun">
+          <div id="admin-header-avatar" class="profile-avatar">MA</div>
+          <div class="side-user-info">
+            <div id="admin-header-name" class="profile-name">Master Admin</div>
+            <div id="admin-header-sub" class="profile-sub">Pusat</div>
+          </div>
+        </button>
+        <button type="button" id="admin-header-logout-btn" class="side-logout" onclick="App.handleLogout()" title="Keluar dari akun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Keluar
+        </button>
+      </div>
+    </aside>
+    <div class="shell-body">
+      <main class="main-content">
+        <div id="admin-page-overview" class="page"></div>
+        <div id="admin-page-data-cabang" class="page" style="display: none;"></div>
+        <div id="admin-page-data-kurikulum" class="page" style="display: none;"></div>
+        <div id="admin-page-data-sesi" class="page" style="display: none;"></div>
+        <div id="admin-page-tentor" class="page" style="display: none;"></div>
+        <div id="admin-page-siswa" class="page" style="display: none;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. MODAL PENGATURAN AKUN (KETENTUAN NO. 5)
+       ======================================================================== -->
+  <div id="settings-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-container">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Pengaturan Akun</h2>
+          <p class="modal-subtitle">Perbarui data kontak dan keamanan akunmu.</p>
+        </div>
+        <button type="button" id="btn-close-settings" class="modal-close-btn" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="modal-tabs">
+        <button type="button" id="tab-btn-profil" class="tab-btn active">Data Kontak</button>
+        <button type="button" id="tab-btn-sandi" class="tab-btn">Ganti Kata Sandi</button>
+      </div>
+
+      <!-- Tab 1: Form Profil / Data Kontak -->
+      <form id="form-tab-profil" class="modal-body">
+        <div class="profile-card-preview">
+          <div id="settings-avatar" class="avatar-large">AP</div>
+          <div style="flex: 1;">
+            <div id="settings-name-preview" class="avatar-info-name">Awan Pratama</div>
+            <div id="settings-nis-preview" class="avatar-info-nis">SMA · Kelas 11</div>
+          </div>
+          <input type="file" id="input-avatar-file" accept="image/*" style="display: none;" />
+          <button type="button" id="btn-change-photo" class="btn-change-photo" onclick="document.getElementById('input-avatar-file').click()">Ganti foto</button>
+        </div>
+
+        <!-- Informasi Cabang Artha, Kelas, Mapel, Hari & Sesi -->
+        <div id="profile-penempatan-box" style="margin-bottom: 14px;"></div>
+
+        <div class="grid-fields-2">
+          <div class="col-span-2">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" id="input-profile-nama" class="modal-input" readonly disabled style="background: #F1F5F9; color: #64748B; cursor: not-allowed;" />
+          </div>
+          <div>
+            <label class="form-label">Email</label>
+            <input type="email" id="input-profile-email" class="modal-input" readonly disabled style="background: #F1F5F9; color: #64748B; cursor: not-allowed;" />
+          </div>
+          <div>
+            <label class="form-label">No. WhatsApp</label>
+            <input type="text" id="input-profile-wa" class="modal-input" placeholder="0812 xxxx xxxx" required />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-profile" class="btn-secondary">Batal</button>
+          <button type="submit" class="btn-primary-action">Simpan Perubahan</button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Form Ganti Kata Sandi (KETENTUAN NO. 5) -->
+      <form id="form-tab-sandi" class="modal-body" style="display: none;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label for="input-pwd-lama" class="form-label">Kata Sandi Saat Ini</label>
+            <input type="password" id="input-pwd-lama" class="modal-input" placeholder="Masukkan kata sandi lama" required />
+          </div>
+          <div>
+            <label for="input-pwd-baru" class="form-label">Kata Sandi Baru</label>
+            <input type="password" id="input-pwd-baru" class="modal-input" placeholder="Minimal 8 karakter alfanumerik" required />
+          </div>
+          <div>
+            <label for="input-pwd-ulang" class="form-label">Konfirmasi Kata Sandi Baru</label>
+            <input type="password" id="input-pwd-ulang" class="modal-input" placeholder="Ulangi kata sandi baru" required />
+          </div>
+        </div>
+
+        <p id="pwd-error-msg" class="error-text"></p>
+
+        <!-- Password Checklist Box -->
+        <div class="rules-box">
+          <div class="rules-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Syarat kata sandi (alfanumerik)
+          </div>
+          <ul class="rules-list">
+            <li id="rule-length" class="rule-item" data-label="Minimal 8 karakter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+              Minimal 8 karakter
+            </li>
+            <li id="rule-letter" class="rule-item" data-label="Mengandung huruf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+              Mengandung huruf
+            </li>
+            <li id="rule-number" class="rule-item" data-label="Mengandung angka">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+              Mengandung angka
+            </li>
+            <li id="rule-match" class="rule-item" data-label="Konfirmasi cocok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+              Konfirmasi cocok
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-pwd" class="btn-secondary">Batal</button>
+          <button type="submit" id="btn-submit-password" class="btn-primary-action" disabled>
+            Perbarui Kata Sandi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. MODAL TAMBAH MATA PELAJARAN (US-04)
+       ======================================================================== -->
+  <div id="modal-tambah-mapel" class="modal-overlay" style="display: none;">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Tambah Mata Pelajaran</h2>
+          <p class="modal-subtitle">Tambah mata pelajaran rumpun eksak ke kurikulum.</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="Tentor.closeModalTambahMapel()" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-tambah-mapel" class="modal-body">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label class="form-label">Jenjang Pendidikan</label>
+            <input type="text" id="input-mapel-jenjang-display" class="modal-input" readonly style="background: #F8FAFC; color: #1E293B; font-weight: 600; cursor: not-allowed;" />
+            <input type="hidden" id="input-mapel-jenjang" />
+          </div>
+          <div>
+            <label class="form-label">Nama Mata Pelajaran</label>
+            <input type="text" id="input-mapel-nama" class="modal-input" placeholder="contoh: Biologi" required />
+          </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 24px;">
+          <button type="button" class="btn-secondary" onclick="Tentor.closeModalTambahMapel()">Batal</button>
+          <button type="submit" class="btn-primary-action">Simpan Mapel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. MODAL TAMBAH BAB (US-05)
+       ======================================================================== -->
+  <div id="modal-tambah-bab" class="modal-overlay" style="display: none;">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Tambah Bab Materi</h2>
+          <p class="modal-subtitle">Menyusun struktur bab kurikulum silabus.</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="Tentor.closeModalTambahBab()" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-tambah-bab" class="modal-body">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="grid-fields-2">
+            <div>
+              <label class="form-label">Jenjang</label>
+              <input type="text" id="input-bab-jenjang" class="modal-input" readonly />
+            </div>
+            <div>
+              <label class="form-label">Mata Pelajaran</label>
+              <input type="text" id="input-bab-mapel" class="modal-input" readonly />
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Judul Bab (contoh: Bab 4 · Polinomial)</label>
+            <input type="text" id="input-bab-judul" class="modal-input" placeholder="Bab 4 · ..." required />
+          </div>
+          <div>
+            <label class="form-label">Deskripsi / Ruang Lingkup Materi (Opsional)</label>
+            <textarea id="input-bab-desc" class="modal-input" rows="3" placeholder="Uraian kompetensi dasar materi..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 24px;">
+          <button type="button" class="btn-secondary" onclick="Tentor.closeModalTambahBab()">Batal</button>
+          <button type="submit" class="btn-primary-action">Simpan Bab</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. MODAL TAMBAH SUB-BAB (US-05)
+       ======================================================================== -->
+  <div id="modal-tambah-subbab" class="modal-overlay" style="display: none;">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Tambah Sub-Bab</h2>
+          <p class="modal-subtitle">Tambah rincian sub-topik materi di bawah bab terkait.</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="Tentor.closeModalTambahSubbab()" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-tambah-subbab" class="modal-body">
+        <input type="hidden" id="input-subbab-bab-id" />
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label class="form-label">Bab Induk</label>
+            <input type="text" id="input-subbab-bab-judul" class="modal-input" readonly />
+          </div>
+          <div>
+            <label class="form-label">Judul Sub-Bab (contoh: 4.1 Teorema Sisa)</label>
+            <input type="text" id="input-subbab-judul" class="modal-input" placeholder="contoh: 1.1 ..." required />
+          </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 24px;">
+          <button type="button" class="btn-secondary" onclick="Tentor.closeModalTambahSubbab()">Batal</button>
+          <button type="submit" class="btn-primary-action">Simpan Sub-Bab</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       8. MODAL UNGGAH MODUL PDF (US-06)
+       ======================================================================== -->
+  <div id="modal-upload-modul" class="modal-overlay" style="display: none;">
+    <div class="modal-container" style="max-width: 720px; width: 92vw; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;">
+      <div class="modal-header" style="padding: 16px 24px 12px; flex-shrink: 0;">
+        <div>
+          <h2 class="modal-title" style="font-size: 18px;">Unggah Bahan Ajar</h2>
+          <p class="modal-subtitle" style="font-size: 12.5px; margin-top: 2px;">Unggah modul PDF, dokumen Word, presentasi, atau video tutorial untuk sub-bab terkait.</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="Tentor.closeModalUpload()" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-upload-modul" class="modal-body" style="overflow-y: auto; flex: 1; padding: 14px 24px 18px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="grid-fields-2" style="gap: 12px;">
+            <div>
+              <label class="form-label" style="margin-bottom: 4px;">Jenjang</label>
+              <input type="text" id="upload-jenjang-display" class="modal-input" readonly style="background: #F8FAFC; color: #1E293B; font-weight: 600; cursor: not-allowed; padding: 8px 12px;" />
+              <input type="hidden" id="upload-select-jenjang" />
+            </div>
+            <div>
+              <label class="form-label" style="margin-bottom: 4px;">Mata Pelajaran</label>
+              <select id="upload-select-mapel" class="modal-input" required style="padding: 8px 12px;">
+                <option value="">-- Pilih Mapel --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-fields-2" style="gap: 12px;">
+            <div>
+              <label class="form-label" style="margin-bottom: 4px;">Bab Materi</label>
+              <select id="upload-select-bab" class="modal-input" required style="padding: 8px 12px;">
+                <option value="">-- Pilih Bab --</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" style="margin-bottom: 4px;">Sub-Bab Terkait</label>
+              <select id="upload-select-subbab" class="modal-input" required style="padding: 8px 12px;">
+                <option value="">-- Pilih Sub-Bab --</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" style="margin-bottom: 4px;">Deskripsi Materi (Opsional)</label>
+            <textarea id="upload-deskripsi-input" class="modal-input" rows="2" placeholder="Contoh: Video pembahasan soal latihan atau ringkasan rumus..." style="resize: vertical; min-height: 50px; padding: 8px 12px; font-family: inherit;"></textarea>
+          </div>
+
+          <!-- Dropzone Berkas Bahan Ajar (PDF, Word, PPT, Video · Maks. 50 MB) -->
+          <div>
+            <label class="form-label" style="margin-bottom: 4px;">Berkas Bahan Ajar (Maks. 50 MB)</label>
+            <input type="file" id="upload-pdf-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.mp4,.webm,.mov,.mkv,application/pdf,video/*" style="display: none;" />
+            
+            <div id="upload-dropzone" class="dropzone-container" onclick="document.getElementById('upload-pdf-file').click()" style="padding: 16px 14px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8" style="margin: 0 auto;">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <div style="margin-top: 6px; font-size: 13px; font-weight: 600; color: #1e293b;">
+                Klik untuk memilih berkas atau seret ke sini
+              </div>
+              <div style="margin-top: 3px; font-size: 11px; color: #64748B;">
+                Format: PDF, Word (.doc/.docx), PPT, Video (.mp4/.webm/.mov) · Maks. 50 MB
+              </div>
+            </div>
+
+            <div id="upload-file-preview" class="file-preview-card" style="display: none;">
+              <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                <span id="preview-file-tag" class="pdf-tag-small" style="font-size: 11px; padding: 4px 6px;">PDF</span>
+                <div style="min-width: 0;">
+                  <div id="preview-file-name" style="font-size: 13px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 440px;">
+                    modul.pdf
+                  </div>
+                  <div id="preview-file-size" style="font-size: 11px; color: #64748B; margin-top: 2px;">2,4 MB</div>
+                </div>
+              </div>
+              <button type="button" id="btn-remove-upload-file" class="btn-subtle-danger small" title="Hapus berkas">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="upload-error-msg" class="error-text" style="margin: 0;"></p>
+        </div>
+
+        <div class="modal-footer" style="margin-top: 16px; padding-top: 12px;">
+          <button type="button" class="btn-secondary" onclick="Tentor.closeModalUpload()">Batal</button>
+          <button type="submit" id="btn-submit-upload" class="btn-primary-action" disabled>
+            Unggah Sekarang
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. MODAL IN-BROWSER PDF VIEWER (US-07)
+       ======================================================================== -->
+  <div id="pdf-viewer-modal" class="modal-overlay" style="display: none; z-index: 9999;">
+    <div class="pdf-viewer-modal-container">
+      <!-- Viewer Header -->
+      <div class="pdf-viewer-header">
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+          <div class="pdf-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div style="min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <h3 id="pdf-viewer-title" class="pdf-title-truncate">Modul Pembelajaran</h3>
+              <span id="pdf-viewer-badge" class="mapel-pill badge-matematika">Matematika</span>
+            </div>
+            <div id="pdf-viewer-subtitle" class="pdf-sub-truncate">SMA · Matematika · Bab 1</div>
+          </div>
+        </div>
+
+        <!-- Viewer Actions -->
+        <div class="pdf-toolbar-actions">
+          <a id="btn-open-native-pdf" href="#" target="_blank" class="btn-viewer-tool" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; font-size: 12px; text-decoration: none; color: #E2E8F0; background: #334155; border-radius: 8px;" title="Buka Dokumen PDF di Tab Baru">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Buka di Tab Baru
+          </a>
+          <button type="button" class="btn-viewer-download" onclick="PdfViewer.downloadCurrent()" title="Unduh Berkas PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Unduh
+          </button>
+          <button type="button" class="btn-viewer-close" onclick="PdfViewer.close()" aria-label="Tutup Pratinjau">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Viewer Workspace: Real Embedded Stamped PDF -->
+      <div class="pdf-viewer-workspace" style="flex: 1; width: 100%; height: calc(100% - 64px); background: #1e293b; padding: 0;">
+        <iframe id="pdf-viewer-frame" src="about:blank" style="width: 100%; height: 100%; border: none; background: #525659;" title="Pratinjau Modul PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. MODAL KONFIRMASI TINDAKAN (UNIVERSAL IN-APP CONFIRMATION MODAL)
+       ======================================================================== -->
+  <div id="modal-confirm-action" class="modal-overlay" style="display: none; z-index: 10000;">
+    <div class="modal-container" style="max-width: 440px; text-align: center; padding: 28px 24px; border-radius: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+      </div>
+      <h3 id="modal-confirm-title" style="font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
+        Konfirmasi Hapus
+      </h3>
+      <p id="modal-confirm-desc" style="font-size: 13.5px; color: #64748b; line-height: 1.5; margin-bottom: 24px;">
+        Apakah Anda yakin ingin menghapus data ini?
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button type="button" id="modal-confirm-btn-cancel" class="btn-secondary" style="min-width: 110px;">
+          Batal
+        </button>
+        <button type="button" id="modal-confirm-btn-ok" class="btn-primary-action" style="background: #dc2626; border-color: #dc2626; min-width: 120px;">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       11. MODAL PERINGATAN / INFORMASI (UNIVERSAL IN-APP ALERT MODAL)
+       ======================================================================== -->
+  <div id="modal-alert-action" class="modal-overlay" style="display: none; z-index: 10001;">
+    <div class="modal-container" style="max-width: 440px; text-align: center; padding: 28px 24px; border-radius: 16px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <h3 id="modal-alert-title" style="font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
+        Pemberitahuan Sistem
+      </h3>
+      <p id="modal-alert-desc" style="font-size: 13.5px; color: #64748b; line-height: 1.5; margin-bottom: 24px;">
+        Data tidak dapat diproses.
+      </p>
+      <div style="display: flex; justify-content: center;">
+        <button type="button" id="modal-alert-btn-ok" class="btn-primary-action" style="min-width: 110px;">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules (Iterasi 1) -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/katalog.js"></script>
+  <script src="js/pdfViewer.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/tentor.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/unduhan.js"></script>
+  <script src="js/nav.js"></script>
+<script src="js/soal-tentor.js"></script>
+<script src="js/soal-siswa.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="js/performa.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lms-bimbel-artha
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
